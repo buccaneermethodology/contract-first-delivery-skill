@@ -1,4 +1,4 @@
 interface:
   display_name: "Contract First Delivery"
-  short_description: "Freeze full scope before bounded implementation"
-  default_prompt: "Use $contract-first-delivery to preserve the full completion boundary, map all must-haves to ordered slices, and validate the contract before implementation."
+  short_description: "按风险保留原始要求、可执行反例与独立验收"
+  default_prompt: "用 $contract-first-delivery 核对原始范围与消费者。可逆修复复用约定，绑定或显式选用的机器包按版本必验，高风险保留独立预期与前审。"

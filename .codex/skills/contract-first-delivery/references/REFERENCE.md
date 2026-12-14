@@ -15,7 +15,7 @@
 
 ## 1. Purpose and fit
 
-Contract-first delivery turns ambiguous implementation work into a bounded, reviewable package before code is written. It preserves the full task or Session completion boundary before dividing work into implementation slices. It is useful when a module has structured inputs or outputs, compatibility obligations, meaningful error behavior, authority boundaries, high-cost rework, multi-slice delivery, or model-generated artifacts whose shape alone cannot establish correctness.
+先按 [入口](../SKILL.md) 判断是否已有机器消费者或明确选包。普通可逆修复可复用原约定和失败用例。高风险两条路径都要求独立预期、反例、权限、前审与独立验收。以下文件和工具要求针对明确采用的 v2 包。 It preserves the full task or Session completion boundary before dividing work into implementation slices. It is useful when a module has structured inputs or outputs, compatibility obligations, meaningful error behavior, authority boundaries, high-cost rework, multi-slice delivery, or model-generated artifacts whose shape alone cannot establish correctness.
 
 Use it for:
 
@@ -68,14 +68,14 @@ The implementation slice plan is an ordered execution strategy. Every slice maps
 - A smaller slice contract cannot replace the original must-have ledger.
 - Deferring or transferring a must-have is a Scope Delta, not ordinary closeout bookkeeping.
 
-## 3. End-to-end workflow
+## 3. End-to-end workflow for the v2 package
 
 1. Intake the request and identify the person or artifact authorized to define the goal.
 2. Write the constitution and resolve ambiguity in goal, original must-haves, non-goals, boundary, compatibility, rollout, testing, full completion, allowed termination, Scope Delta, and change control.
 3. Write the module contract and make inputs, outputs, state changes, errors, validation, constraints, and consumers observable.
 4. Define the output schema before implementing a producer.
 5. Add a passing example grounded in representative input.
-6. Add a manual golden when semantic meaning cannot be decided from shape alone. Record source identity, review status, decision notes, and that it was not candidate-generated.
+6. Include a manual golden in every v2 package. Record source identity, review status, decision notes, and that it was not candidate-generated.
 7. Define blocking and advisory acceptance checks plus the maximum supported claim.
 8. Map ordered implementation slices to the complete must-have ledger. Require every original must-have to be covered and every dependency to point to an earlier slice.
 9. Run the validator. Treat any `CFD-*` finding other than `CFD-VALID` as blocking for the bundled package.
@@ -155,7 +155,7 @@ These fields make provenance explicit; they cannot prove the reviewer had the ri
 
 ## 5. Running the example
 
-From the repository root:
+进入安装根目录（SKILL.md 所在目录）或维护仓根目录后执行。其他工作目录见[绝对路径调用示例](../SKILL.md)。
 
 ```bash
 python3 scripts/validate_contract_package.py examples/minimal-contract
@@ -167,7 +167,7 @@ Expected result:
 CFD-VALID: contract package structure and declared relationships passed; semantic truth and production readiness are not established
 ```
 
-Run the regression suite:
+以下是维护仓专用检查。在维护仓根目录运行回归套件。
 
 ```bash
 python3 tests/run_tests.py
@@ -229,7 +229,7 @@ Adopt the method in small implementation steps while preserving the full complet
 
 1. Start with the original goal, complete must-have ledger, full completion rule, and module boundary.
 2. Add schema and a valid example when the output is structured.
-3. Add a golden only where semantic review adds material value.
+3. Include a manual golden for the v2 package. Preserve independent expectations for high-risk work even without a package.
 4. Map the smallest ready slice and all later slices to the original ledger.
 5. Add acceptance policy and the validator to local development.
 6. Add the tests and validator to CI after the contract stabilizes.
@@ -252,7 +252,7 @@ It does not support claims that the package is semantically correct for a partic
 
 ## 10. Maintenance, extension, and compatibility
 
-Version 2 retains the six filenames and all v1 finding meanings, but intentionally requires new completion-discipline fields. A v1 package without `session_completion`, `implementation_slices`, and `required_closeout_fields` now fails closed and must migrate before using the v2 validator. This is a breaking validation change rather than an additive documentation clarification.
+Version 2 retains the six filenames and all v1 finding meanings, but intentionally requires new completion-discipline fields. Replay existing contracts with the pinned original validator. Preserve historical inputs and results. A v1 package without `session_completion`, `implementation_slices`, and `required_closeout_fields` now fails closed and must migrate before using the v2 validator. This is a breaking validation change rather than an additive documentation clarification.
 
 Treat the six filenames, stable finding meanings, and process exit behavior as the v2 compatibility surface. Additive fields are safe when older consumers ignore them. Renaming files, changing code meanings, weakening a blocking check, or expanding the supported schema dialect requires a documented version decision and updated examples/tests.
 

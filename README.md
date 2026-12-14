@@ -1,6 +1,10 @@
 # Contract First Delivery Skill
 
+当前版本为 v2.1.0。安装后可在技能目录读取 VERSION 核对版本。
+
 `contract-first-delivery` helps teams freeze the full task or Session completion boundary before code is written, then deliver it through bounded implementation slices without silently narrowing the original scope. The repository includes an installable Codex Skill, a six-file minimal contract package, a standard-library validator, fail-closed tests, and a comprehensive reference.
+
+普通可逆修复直接复用已有约定与失败样例。已有机器消费者或明确选择机器包时按约定版本必验，高风险始终保留独立预期和前审。下面的六文件示例适用于 v2。安装目录自带同版校验器及样例，维护仓测试检查两处字节一致。
 
 ## Install
 
@@ -48,3 +52,5 @@ The six filenames and existing finding codes remain stable. Missing or inconsist
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+[早期版本的介绍与历史案例](docs/skill_introduction_paper.md)仅作背景参考，安装时使用当前技能目录。

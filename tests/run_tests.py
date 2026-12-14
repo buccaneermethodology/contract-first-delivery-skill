@@ -47,6 +47,18 @@ def expect_failure(name: str, expected_code: str, mutate: Callable[[Path], None]
 
 
 def main() -> int:
+    skill = ROOT / ".codex/skills/contract-first-delivery"
+    for source in [VALIDATOR, *sorted(FIXTURE.glob("*.json"))]:
+        bundled = skill / source.relative_to(ROOT)
+        assert bundled.read_bytes() == source.read_bytes(), f"安装副本与维护源不一致 {bundled}"
+    with tempfile.TemporaryDirectory() as work:
+        installed = shutil.copytree(skill, Path(work) / skill.name)
+        result = subprocess.run(
+            [sys.executable, "-I", str(installed / VALIDATOR.relative_to(ROOT)),
+             str(installed / FIXTURE.relative_to(ROOT))],
+            cwd=work, text=True, capture_output=True,
+        )
+        assert result.returncode == 0 and "CFD-VALID" in result.stdout, result
     positive = run_validator(FIXTURE)
     assert positive.returncode == 0, positive.stdout
     assert "CFD-VALID" in positive.stdout
