@@ -15,7 +15,7 @@
 
 ## 1. Purpose and fit
 
-先按 [入口](../SKILL.md) 判断是否已有机器消费者或明确选包。普通可逆修复可复用原约定和失败用例。高风险两条路径都要求独立预期、反例、权限、前审与独立验收。以下文件和工具要求针对明确采用的 v2 包。 It preserves the full task or Session completion boundary before dividing work into implementation slices. It is useful when a module has structured inputs or outputs, compatibility obligations, meaningful error behavior, authority boundaries, high-cost rework, multi-slice delivery, or model-generated artifacts whose shape alone cannot establish correctness.
+先判断是否已有机器消费者或明确选包。普通可逆修复可复用原约定和失败用例。高风险两条路径都要求独立预期、反例、权限、前审与独立验收。以下文件和工具要求针对明确采用的 v2 包。 It preserves the full task or Session completion boundary before dividing work into implementation slices. It is useful when a module has structured inputs or outputs, compatibility obligations, meaningful error behavior, authority boundaries, high-cost rework, multi-slice delivery, or model-generated artifacts whose shape alone cannot establish correctness.
 
 Use it for:
 
@@ -155,7 +155,7 @@ These fields make provenance explicit; they cannot prove the reviewer had the ri
 
 ## 5. Running the example
 
-进入安装根目录（SKILL.md 所在目录）或维护仓根目录后执行。其他工作目录见[绝对路径调用示例](../SKILL.md)。
+进入安装根目录（SKILL.md 所在目录）或维护仓根目录后执行。在其他工作目录中，将下面命令里的工具和示例路径改为安装根目录下的绝对路径。
 
 ```bash
 python3 scripts/validate_contract_package.py examples/minimal-contract
